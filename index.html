@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính Tiền Điện Sinh Hoạt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero card">
+      <div class="hero-content">
+        <p class="eyebrow">Bài tập web cơ bản</p>
+        <h1>Tính Tiền Điện Sinh Hoạt</h1>
+        <p class="subtitle">Áp dụng biểu giá bậc thang EVN, tính VAT 10% và lưu lịch sử tra cứu theo mã khách hàng.</p>
+      </div>
+      <div class="logo-badge">
+        <img src="logo.png" alt="Logo fit@hcmus">
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <h2>Thông tin khách hàng</h2>
+        <p>Nhập chỉ số điện cũ và mới để hệ thống tính chi tiết từng bậc.</p>
+      </div>
+
+      <form id="electricity-form" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>Tên khách hàng</span>
+            <input id="customerName" name="customerName" type="text" placeholder="Nguyễn Văn A" required>
+          </label>
+
+          <label class="field">
+            <span>Mã khách hàng</span>
+            <input id="customerCode" name="customerCode" type="text" placeholder="KH001" required>
+          </label>
+
+          <label class="field">
+            <span>Chỉ số điện cũ</span>
+            <input id="oldIndex" name="oldIndex" type="number" inputmode="numeric" min="0" step="1" placeholder="0" required>
+          </label>
+
+          <label class="field">
+            <span>Chỉ số điện mới</span>
+            <input id="newIndex" name="newIndex" type="number" inputmode="numeric" min="0" step="1" placeholder="120" required>
+          </label>
+        </div>
+
+        <p id="error-message" class="error-message" aria-live="polite"></p>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Tính tiền</button>
+          <button type="button" id="resetBtn" class="btn secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result-card" class="card hidden" aria-live="polite">
+      <div class="section-heading">
+        <h2>Kết quả tính tiền</h2>
+        <p>Bảng dưới đây hiển thị chi tiết số kWh và thành tiền theo từng bậc.</p>
+      </div>
+      <div id="result-meta" class="result-meta"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bậc</th>
+              <th>Số kWh</th>
+              <th>Đơn giá (VND)</th>
+              <th>Thành tiền (VND)</th>
+            </tr>
+          </thead>
+          <tbody id="detail-body"></tbody>
+        </table>
+      </div>
+
+      <div class="totals" id="totals"></div>
+    </section>
+
+    <section class="card">
+      <div class="history-header">
+        <div class="section-heading compact">
+          <h2>Lịch sử tính gần đây</h2>
+          <p>Tối đa 20 bản ghi, có thể tìm nhanh theo mã khách hàng.</p>
+        </div>
+        <div class="history-tools">
+          <label class="search-box" for="historySearch">
+            <span>Tìm mã KH</span>
+            <input id="historySearch" type="text" placeholder="Ví dụ: KH001">
+          </label>
+          <button type="button" id="clearHistoryBtn" class="btn danger">Xóa lịch sử</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Khách hàng</th>
+              <th>Mã KH</th>
+              <th>Tiêu thụ (kWh)</th>
+              <th>Tổng tiền (VND)</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr>
+              <td colspan="5" class="empty">Chưa có dữ liệu</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
