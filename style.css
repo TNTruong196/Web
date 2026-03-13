@@ -228,22 +228,43 @@ input:focus {
 
 .table-wrap {
   overflow-x: auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin-top: 12px;
-  overflow: hidden;
-  border-radius: 16px;
 }
 
 th,
 td {
-  border: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   padding: 11px;
   text-align: left;
   font-size: 14px;
+}
+
+th:first-child,
+td:first-child {
+  border-left: none;
+}
+
+th:last-child,
+td:last-child {
+  border-right: none;
+}
+
+thead tr:first-child th {
+  border-top: none;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
 th {
@@ -281,6 +302,70 @@ th {
   color: var(--muted);
 }
 
+/* ===================== NÚt in hóa đơn ===================== */
+.result-actions {
+  margin-top: 14px;
+  display: flex;
+}
+
+.print-btn {
+  background: #f0f7ff;
+  color: #1f6fd1;
+  border: 1px solid rgba(31, 111, 209, 0.25);
+}
+
+.print-btn:hover {
+  background: #dceeff;
+}
+
+.print-header {
+  display: none;
+}
+
+/* ===================== Biểu đồ ===================== */
+.chart-wrap {
+  position: relative;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  padding: 16px 16px 10px;
+  border-radius: 16px;
+  background: #f7fbff;
+  border: 1px solid var(--border);
+}
+
+.chart-title {
+  margin: 0 0 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.chart-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 100;
+  background: rgba(17, 51, 85, 0.93);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.7;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
 @media (max-width: 700px) {
   .hero {
     flex-direction: column-reverse;
@@ -307,5 +392,94 @@ th {
 
   .search-box {
     min-width: 100%;
+  }
+}
+
+/* ===================== IN HÓA ĐƠN ===================== */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #ffffff !important;
+    margin: 0;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  .page {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  /* Ẩn tất cả ngoại trừ khu vực kết quả */
+  .hero.card,
+  #form-card,
+  #history-card,
+  .result-actions {
+    display: none !important;
+  }
+
+  #result-card {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 20px 28px !important;
+  }
+
+  /* Hiện tiêu đề hóa đơn khi in */
+  .print-header {
+    display: flex !important;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 2px solid #1f6fd1;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .print-logo {
+    width: 170px;
+    height: auto;
+  }
+
+  .print-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #113355;
+    margin: 0;
+  }
+
+  .print-date {
+    color: #5d7591;
+    font-size: 13px;
+    margin: 4px 0 0;
+  }
+
+  .section-heading p {
+    display: none !important;
+  }
+
+  .table-wrap {
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    margin-top: 0 !important;
+  }
+
+  th,
+  td {
+    border: 1px solid #c0c0c0 !important;
   }
 }

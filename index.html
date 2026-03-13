@@ -19,7 +19,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section id="form-card" class="card">
       <div class="section-heading">
         <h2>Thông tin khách hàng</h2>
         <p>Nhập chỉ số điện cũ và mới để hệ thống tính chi tiết từng bậc.</p>
@@ -79,9 +79,23 @@
       </div>
 
       <div class="totals" id="totals"></div>
+
+      <!-- Nút in hóa đơn (ẩn khi in) -->
+      <div class="result-actions">
+        <button type="button" id="printBtn" class="btn print-btn">🖨️ In hóa đơn</button>
+      </div>
+
+      <!-- Tiêu đề chỉ hiện khi in -->
+      <div class="print-header">
+        <img src="logo.png" alt="Logo fit@hcmus" class="print-logo">
+        <div>
+          <p class="print-title">HÓA ĐƠN TIỀN ĐIỆN SINH HOẠT</p>
+          <p class="print-date" id="print-date"></p>
+        </div>
+      </div>
     </section>
 
-    <section class="card">
+    <section id="history-card" class="card">
       <div class="history-header">
         <div class="section-heading compact">
           <h2>Lịch sử tính gần đây</h2>
@@ -95,6 +109,14 @@
           <button type="button" id="clearHistoryBtn" class="btn danger">Xóa lịch sử</button>
         </div>
       </div>
+      <!-- Biểu đồ chi tiêu -->
+      <div class="chart-wrap">
+        <p class="chart-title">📊 Biểu đồ tổng tiền điện theo từng lần tính (từ cũ đến mới)</p>
+        <div id="chart-empty" class="chart-empty">Chưa có dữ liệu để vẽ biểu đồ</div>
+        <canvas id="consumptionChart" class="hidden"></canvas>
+        <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
